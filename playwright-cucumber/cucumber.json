@@ -1,0 +1,11 @@
+{
+  "default": {
+    "format": ["progress-bar", "html:reports/cucumber-report.html"],
+    "paths": ["features/**/*.feature"],
+    "require": ["features/step_definitions/*.js"],
+    "requireModule": [],
+    "formatOptions": {
+      "snippetInterface": "async-await"
+    }
+  }
+}

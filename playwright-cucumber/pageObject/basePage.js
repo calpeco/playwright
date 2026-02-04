@@ -1,0 +1,39 @@
+const { expect } = require('@playwright/test');
+
+class BasePage {
+  constructor(page) {
+    this.page = page;
+  }
+
+  async navigate(path) {
+    await this.page.goto(`${this.page.context()._worldParameters.baseURL}${path}`);
+  }
+
+  async getTitle() {
+    return await this.page.title();
+  }
+
+  async waitForSelector(selector, options = {}) {
+    await this.page.waitForSelector(selector, options);
+  }
+
+  async click(selector) {
+    await this.page.click(selector);
+  }
+
+  async fill(selector, text) {
+    await this.page.fill(selector, text);
+  }
+
+  async getText(selector) {
+    return await this.page.textContent(selector);
+  }
+
+  async takeScreenshot(name) {
+    await this.page.screenshot({ 
+      path: `screenshots/${name}-${Date.now()}.png` 
+    });
+  }
+}
+
+module.exports = BasePage;
